@@ -1,0 +1,70 @@
+IssueLens Phase 3 offline retrieval pilot
+
+VERDICT
+BLOCKED for release integration. The pilot demonstrates retrieval and cited
+excerpts on a narrow corpus. All answerable cases are synthetic, the two
+curated cases require abstention, and the brief policy was revised after
+observing a pilot failure. An untouched set with curated answerable cases
+and passage-level judgments is needed to evaluate the changed policy.
+Case labels and judgments are self-reviewed. Phase 1 issue-text rights
+remain unresolved.
+
+METHOD
+data/retrieval-pilot.json declares four passages from the two hash-verified
+React documentation files and 11 cases. Curated questions are paraphrases of
+the issue references already checked in docs/mapping-pilot.txt. Their judgments
+apply to this four-passage corpus and snapshot only. The synthetic cases were
+written for the selected passages and failure modes. They measure regression
+behavior with these inputs. Review treated retrieval relevance and sufficient
+answer evidence separately. For example, a description of Fragment wrappers
+does not establish why an API is missing in React 17.
+
+The baseline ranks exact word overlap. LlamaIndex VectorStoreIndex ranks
+locally fitted character TF-IDF vectors over the same passages. Both feed the
+same extractive policy. A brief returns the source line and pinned citation
+after matching a supported question form. Coverage is deliberately limited.
+The evidence support metric checks whether the chosen excerpt is labeled
+relevant for an answerable case. There is no free-form answer generator.
+React documentation is attributed to the react.dev contributors and licensed
+under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Source links
+identify the exact, unmodified lines. Display excerpts as untrusted text.
+
+RESULTS
+Before measuring, the pilot target was zero unsupported briefs and zero
+false refusals. In the first run both methods returned a tabIndex passage
+for an unrelated database question. Each produced 4 supported briefs out
+of 5, and abstained correctly on 4 of 5 synthetic unanswerable cases.
+An exact question-form gate replaced the loose keyword trigger.
+
+After the change both methods achieved the following on the same cases:
+                              Synthetic    Curated
+Hit@3, cases with relevance       6/6         1/1
+Supported briefs                 4/4         0/0
+Correct abstentions              5/5         2/2
+False refusals                   0/4         0/0
+
+Zero denominators mean the rate is undefined. Retrieval Hit@3 counts at least
+one relevant passage, including cases that still require abstention. Median
+synthetic request time on one local replay was 0.12 ms for keyword and 1.86 ms
+for LlamaIndex. Time covers ranking and evidence selection with a warm index.
+With identical pilot scores, keyword is the simpler candidate pending a
+broader evaluation. These results cannot establish performance on other issues.
+
+REPLAY
+Use the Windows classification environment and install requirements-retrieval.txt.
+Download each pinned reviewed file listed in data/documentation-manifest.json
+from its corresponding raw.githubusercontent.com repository and revision.
+Store Fragment.md as data/raw/react-fragment.txt and common.md as
+data/raw/react-common.txt. The evaluator checks both SHA-256 hashes before use.
+
+python -m scripts.evaluate_retrieval
+python -m unittest discover -s tests -v
+python -m pip check
+ruff check scripts tests
+ruff format --check scripts tests
+
+NEXT
+Label untouched real issue questions with answerable and unanswerable examples
+against a broader pinned corpus. Record applicability and claim support by
+passage, ask a second reviewer to adjudicate if available, and measure before
+revising the policy. Phase 4 requires a separate decision after the gate.
