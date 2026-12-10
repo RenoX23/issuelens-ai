@@ -1,0 +1,48 @@
+IssueLens Phase 1: source decision and request draft
+Reviewed: 2026-12-10
+
+ALTERNATIVE SCREEN
+https://huggingface.co/datasets/helmo/github-issues
+The dataset card declares Apache-2.0 and attributes its source to GitHub issues
+and pull requests from huggingface/datasets. The card states that the declaration
+is consistent with the original repository's license; it does not document the
+rights chain for each third-party issue or comment. The dataset has one train
+split, includes pull requests and personal metadata, and uses existing GitHub
+labels without additional annotation. Class availability, conflict rate,
+duplicate rate, and task suitability have not been checked. Its declared license
+is evidence to investigate, not verification of all underlying rights. It is
+not an approved replacement and no dataset or revision has been selected.
+
+RECOMMENDED PATH
+Keep the pinned NLBSE benchmark as the research candidate and ask its organizers
+about the missing license and permitted distribution. Distinguish local academic
+use, publishing model artifacts, publishing row identifiers or derived labels,
+and redistributing raw issue text. A response concerning the organizers' rights
+does not automatically settle rights they do not hold. In parallel, define a
+small mapping pilot using only already identified training cases and the pinned
+React documentation; keep judgments exploratory until reviewed by a second
+reviewer, and do not expose the benchmark test rows for prompt or model tuning.
+
+UNSENT DRAFT TO DATASET ORGANIZERS
+Subject: License and reuse of NLBSE 2024 issue classification data
+
+Hello,
+
+I am working on a student research project evaluating issue classification and
+documentation retrieval. Your 2024 benchmark README invites training and
+evaluation, but the LICENSE file at revision
+2927bc67eb42db8affd16eaf3e5a6d74f3063961 is empty.
+
+Could you clarify the license or permissions for (1) local research and model
+training, (2) publishing trained model artifacts and aggregate results,
+(3) publishing source issue identifiers and human relevance annotations, and
+(4) redistributing the CSV issue text? If different rights holders or original
+repository licenses need to be considered, could you identify the relevant
+guidance or contact? We will retain attribution and citations as required.
+
+Thank you.
+
+This is a draft only. No message has been sent and no permission is claimed.
+
+GATE: BLOCKED until the source-rights and mapping criteria in project.md are
+met. Do not represent the candidate card's license field as verified clearance.
