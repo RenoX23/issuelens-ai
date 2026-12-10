@@ -1,6 +1,5 @@
 # Local project instructions and notes
-*.md
-*.MD
+*.[mM][dD]
 
 # Credentials and local configuration
 .env
