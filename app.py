@@ -79,6 +79,7 @@ class Triage(BaseModel):
     classifier: Literal["keyword_rules"] = "keyword_rules"
     status: Literal["evidence_found", "abstained"]
     evidence: Evidence | None = None
+    related_documents: list[Evidence] = Field(default_factory=list)
     human_review_required: Literal[True] = True
 
 
@@ -116,9 +117,11 @@ def health() -> dict[str, str]:
 def triage(issue: Issue) -> Triage:
     """Suggest a label and return a pinned excerpt when the question is supported."""
     text = "\n".join(part for part in (issue.title, issue.description) if part)
-    key = _brief(text, _rank(text, EXCERPTS))
+    ranked = _rank(text, EXCERPTS)
+    key = _brief(text, ranked)
     return Triage(
         label=rule_label(text),
         status="evidence_found" if key else "abstained",
         evidence=Evidence(**CORPUS[key]) if key else None,
+        related_documents=[Evidence(**CORPUS[item]) for item in ranked if item != key],
     )

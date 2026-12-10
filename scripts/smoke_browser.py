@@ -23,6 +23,17 @@ def main() -> None:
             expect(page.get_by_text("Abstained.", exact=False)).to_be_visible()
             expect(page.locator("#label")).to_have_text("bug")
             expect(page.locator("#evidence")).to_be_hidden()
+            page.get_by_role("textbox", name="Title").fill(
+                "Does a React Fragment add a wrapper node?"
+            )
+            page.get_by_role("textbox", name="Description").fill(
+                "I am building a React component."
+            )
+            page.get_by_role("button", name="Analyze issue").click()
+            expect(
+                page.get_by_role("heading", name="Related documentation")
+            ).to_be_visible()
+            expect(page.locator("#related a").first).to_be_visible()
             page.get_by_role("button", name="Switch to dark mode").click()
             if page.locator("html").get_attribute("data-theme") != "dark":
                 raise AssertionError("Dark mode did not activate.")

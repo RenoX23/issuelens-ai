@@ -54,6 +54,16 @@ form.addEventListener("submit", async (event) => {
       field("source").href = result.evidence.source;
       field("license").href = result.evidence.license_url;
     }
+    field("related").replaceChildren();
+    field("related-section").hidden = result.related_documents.length === 0;
+    result.related_documents.forEach((document) => {
+      const item = window.document.createElement("li");
+      const link = window.document.createElement("a");
+      link.href = document.source;
+      link.textContent = document.excerpt;
+      item.append(link);
+      field("related").append(item);
+    });
     field("report").hidden = false;
   } catch (error) {
     field("status").textContent = "No result available.";

@@ -8,6 +8,20 @@ from app import app
 
 
 class AppTests(unittest.TestCase):
+    def test_related_sources_are_separate_from_supported_answer(self) -> None:
+        response = self.client.post(
+            "/api/triage",
+            json={
+                "title": "Does a React Fragment add a wrapper node?",
+                "description": "I am building a React component.",
+            },
+        )
+        result = response.json()
+        self.assertEqual(result["status"], "abstained")
+        self.assertIsNone(result["evidence"])
+        self.assertTrue(result["related_documents"])
+        self.assertIn("react.dev/blob/", result["related_documents"][0]["source"])
+
     def test_rejects_oversized_request_before_parsing(self) -> None:
         response = self.client.post(
             "/api/triage",
