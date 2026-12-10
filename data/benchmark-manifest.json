@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/nlbse2024/issue-report-classification",
+  "revision": "2927bc67eb42db8affd16eaf3e5a6d74f3063961",
+  "files": {
+    "data/issues_train.csv": "18dc42a30aa33dccadb723ad3baeb164d38bff521496f985ca2791c26b8939f5",
+    "data/issues_test.csv": "4f7d8619d4e5adbea126e548fd8c214449288f3a93bb3bc130c54cd307af7e85",
+    "1-Dataset.ipynb": "d0c1ba752eddde1a098f4d80dedc0df5f2cf5a624b18543438c0e4f428d69943",
+    "LICENSE": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "rights_status": "Unresolved: upstream LICENSE is empty; rights in underlying issue content require separate assessment.",
+  "distribution": "Do not redistribute raw issue text until rights are established."
+}

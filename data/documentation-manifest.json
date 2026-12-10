@@ -1,0 +1,13 @@
+{
+  "candidate": "https://github.com/reactjs/react.dev",
+  "revision": "3d9862bce9612a3aefb110d6e1f623e907e8bce2",
+  "status": "Candidate only; mapping and historical alignment are not established.",
+  "documentation_license": "CC-BY-4.0",
+  "license_path": "LICENSE-DOCS.md",
+  "license_sha256": "61b098d905d9799fc4f4625b476dac117630a1740a02e032594ff2fccbbb6206",
+  "reviewed_files": {
+    "src/content/reference/react/Fragment.md": "36e8e72d69e42bde2a9e33190a6d4a3c5b6e1268686732d5da1079f3d626e9db",
+    "src/content/reference/react-dom/components/common.md": "155a4f1280a6c0a2f711c04c0b57b57e7ef61b596f9b4b4b59209855532b9398"
+  },
+  "conditions": "Preserve applicable attribution, license link and change notices; review individual assets and notices before redistribution."
+}
