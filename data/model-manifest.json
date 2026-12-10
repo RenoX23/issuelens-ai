@@ -1,0 +1,12 @@
+{
+  "model": "prajjwal1/bert-tiny",
+  "source": "https://huggingface.co/prajjwal1/bert-tiny",
+  "revision": "6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837",
+  "license_declared": "MIT",
+  "files": {
+    "config.json": "cf3179684f7c360dd6185962d480e7d426ceb8fe49f5db7b64bdc15dba0b8798",
+    "pytorch_model.bin": "dab2c2bddcfb48ea430ef63fd76d46d67d704487844d967256a50dd7d7fd0a66",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "note": "Weights are loaded from the pinned local Hugging Face cache, not redistributed."
+}
