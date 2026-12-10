@@ -1,0 +1,229 @@
+{
+  "model": "prajjwal1/bert-tiny",
+  "revision": "6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837",
+  "vocab_sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+  "configuration": {
+    "seed": 42,
+    "threads": 4,
+    "epochs": 2,
+    "batch_size": 8,
+    "max_length": 128,
+    "learning_rate": 0.0003,
+    "lora_rank": 4,
+    "lora_alpha": 8
+  },
+  "split": {
+    "train_source_rows": 1500,
+    "removed_train_rows": 4,
+    "train": 1496,
+    "evaluation": 1500,
+    "evaluation_set": "previously_exposed_test"
+  },
+  "trainable_parameters": 4483,
+  "total_parameters": 4390790,
+  "train_seconds": 14.65360380000493,
+  "peak_sampled_rss_bytes": 800358400,
+  "evaluation": {
+    "overall": {
+      "bug": {
+        "precision": 0.5055821371610846,
+        "recall": 0.634,
+        "f1-score": 0.5625554569653949,
+        "support": 500.0
+      },
+      "feature": {
+        "precision": 0.4562647754137116,
+        "recall": 0.772,
+        "f1-score": 0.5735512630014858,
+        "support": 500.0
+      },
+      "question": {
+        "precision": 0.6666666666666666,
+        "recall": 0.036,
+        "f1-score": 0.0683111954459203,
+        "support": 500.0
+      },
+      "accuracy": 0.4806666666666667,
+      "macro avg": {
+        "precision": 0.5428378597471543,
+        "recall": 0.48066666666666674,
+        "f1-score": 0.4014726384709337,
+        "support": 1500.0
+      },
+      "weighted avg": {
+        "precision": 0.5428378597471542,
+        "recall": 0.4806666666666667,
+        "f1-score": 0.4014726384709337,
+        "support": 1500.0
+      }
+    },
+    "repositories": {
+      "bitcoin/bitcoin": {
+        "bug": {
+          "precision": 0.5869565217391305,
+          "recall": 0.54,
+          "f1-score": 0.5625,
+          "support": 100.0
+        },
+        "feature": {
+          "precision": 0.4512820512820513,
+          "recall": 0.88,
+          "f1-score": 0.5966101694915255,
+          "support": 100.0
+        },
+        "question": {
+          "precision": 0.6153846153846154,
+          "recall": 0.08,
+          "f1-score": 0.1415929203539823,
+          "support": 100.0
+        },
+        "accuracy": 0.5,
+        "macro avg": {
+          "precision": 0.5512077294685991,
+          "recall": 0.5,
+          "f1-score": 0.4335676966151692,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.5512077294685991,
+          "recall": 0.5,
+          "f1-score": 0.4335676966151693,
+          "support": 300.0
+        }
+      },
+      "facebook/react": {
+        "bug": {
+          "precision": 0.8641975308641975,
+          "recall": 0.7,
+          "f1-score": 0.7734806629834254,
+          "support": 100.0
+        },
+        "feature": {
+          "precision": 0.4398148148148148,
+          "recall": 0.95,
+          "f1-score": 0.6012658227848101,
+          "support": 100.0
+        },
+        "question": {
+          "precision": 0.3333333333333333,
+          "recall": 0.01,
+          "f1-score": 0.019417475728155338,
+          "support": 100.0
+        },
+        "accuracy": 0.5533333333333333,
+        "macro avg": {
+          "precision": 0.5457818930041152,
+          "recall": 0.5533333333333333,
+          "f1-score": 0.46472132049879694,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.5457818930041151,
+          "recall": 0.5533333333333333,
+          "f1-score": 0.4647213204987969,
+          "support": 300.0
+        }
+      },
+      "microsoft/vscode": {
+        "bug": {
+          "precision": 0.42727272727272725,
+          "recall": 0.47,
+          "f1-score": 0.44761904761904764,
+          "support": 100.0
+        },
+        "feature": {
+          "precision": 0.43010752688172044,
+          "recall": 0.8,
+          "f1-score": 0.5594405594405595,
+          "support": 100.0
+        },
+        "question": {
+          "precision": 0.75,
+          "recall": 0.03,
+          "f1-score": 0.057692307692307696,
+          "support": 100.0
+        },
+        "accuracy": 0.43333333333333335,
+        "macro avg": {
+          "precision": 0.5357934180514826,
+          "recall": 0.43333333333333335,
+          "f1-score": 0.35491730491730494,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.5357934180514826,
+          "recall": 0.43333333333333335,
+          "f1-score": 0.35491730491730494,
+          "support": 300.0
+        }
+      },
+      "opencv/opencv": {
+        "bug": {
+          "precision": 0.39568345323741005,
+          "recall": 0.55,
+          "f1-score": 0.4602510460251046,
+          "support": 100.0
+        },
+        "feature": {
+          "precision": 0.48717948717948717,
+          "recall": 0.76,
+          "f1-score": 0.59375,
+          "support": 100.0
+        },
+        "question": {
+          "precision": 1.0,
+          "recall": 0.05,
+          "f1-score": 0.09523809523809523,
+          "support": 100.0
+        },
+        "accuracy": 0.4533333333333333,
+        "macro avg": {
+          "precision": 0.6276209801389657,
+          "recall": 0.45333333333333337,
+          "f1-score": 0.3830797137544,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.6276209801389657,
+          "recall": 0.4533333333333333,
+          "f1-score": 0.3830797137543999,
+          "support": 300.0
+        }
+      },
+      "tensorflow/tensorflow": {
+        "bug": {
+          "precision": 0.44390243902439025,
+          "recall": 0.91,
+          "f1-score": 0.5967213114754099,
+          "support": 100.0
+        },
+        "feature": {
+          "precision": 0.5053763440860215,
+          "recall": 0.47,
+          "f1-score": 0.48704663212435234,
+          "support": 100.0
+        },
+        "question": {
+          "precision": 0.5,
+          "recall": 0.01,
+          "f1-score": 0.0196078431372549,
+          "support": 100.0
+        },
+        "accuracy": 0.4633333333333333,
+        "macro avg": {
+          "precision": 0.48309292770347056,
+          "recall": 0.4633333333333333,
+          "f1-score": 0.36779192891233903,
+          "support": 300.0
+        },
+        "weighted avg": {
+          "precision": 0.4830929277034706,
+          "recall": 0.4633333333333333,
+          "f1-score": 0.36779192891233903,
+          "support": 300.0
+        }
+      }
+    }
+  },
+  "evaluation_inference_seconds": 2.0698629000107758
+}

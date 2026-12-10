@@ -1,0 +1,68 @@
+IssueLens Phase 2 classification experiment, 2026-12-10
+
+VERDICT: BLOCKED pending clean-environment reproduction and source-rights review.
+Phase 1 remains BLOCKED and the user authorized proceeding with this exception;
+see docs/phase-2-exception.txt. This is self-review, not independent review.
+
+SPLITS AND METHOD
+Pinned inputs are verified against data/benchmark-manifest.json. Remove the four
+training rows that are exact within-training duplicates or match normalized
+repo/title/body in test. Use stratified group five-fold seed 42 on the remaining
+1,496 rows; first fold is validation: 1,197 training, 299 validation. The
+benchmark test has 1,500 rows and remains as supplied, including an exact
+duplicate. Grouping only catches exact normalized matches; templates, near
+duplicates, temporal effects and repository overlap remain. Model input is the
+first 4,000 characters of title plus body, without separate metadata, though
+issue templates and title text can reveal labels. Validation chooses TF-IDF.
+Final fixed configurations are refit on all 1,496 cleaned training rows and
+evaluated on the supplied test. The prior exploration already measured this test,
+so it is previously exposed, not pristine. This is a combined classifier, not
+the original benchmark's separate per-repository competition protocol.
+
+RESULTS
+Metric: macro-F1, three equally weighted labels. Full aggregate precision,
+recall, F1, supports and repository metrics are in results/classification/.
+                    Validation (299)   Exposed test (1500)
+Fixed keyword rules        0.474              0.453
+TF-IDF + logistic          0.749              0.724
+BERT-tiny + LoRA           0.408              0.401
+
+The LoRA test F1 by class: bug 0.563, feature 0.574, question 0.068. The
+question class is a substantial failure. TF-IDF test F1 by class: bug 0.720,
+feature 0.761, question 0.692. Select TF-IDF for this comparison; these data do
+not show that LoRA cannot be improved. The pinned BERT-tiny revision, vocab and
+weight hashes are in data/model-manifest.json. Newly initialized classifier
+weights are trained alongside LoRA adapters. Rank 4, alpha 8, learning rate
+0.0003, sequence length 128, batch 8, 2 epochs, seed 42, four CPU threads.
+One test run took 14.65 seconds for training and 2.07 seconds for batched test
+inference; sampled process peak RSS was 800,358,400 bytes. These are not per-user
+latency or deployment measurements, and omit model loading and tokenization.
+
+ENVIRONMENT AND COMMANDS
+Observed: Python 3.11.3 on Windows, package versions in
+requirements-classification.txt; those top-level versions were read from the
+existing feasibility environment. A clean install, transitive lock, and other
+platforms have not been verified. The torch +cpu build needs a suitable wheel
+source. The pinned model config and weights must exist in the local Hugging Face
+cache and vocabulary in data/raw/bert-tiny/vocab.txt; all three are hash-checked.
+Raw benchmark files belong in data/raw/ and are never committed.
+The LoRA validation run was repeated in this same environment after adding model
+hash checks; its full aggregate metrics matched exactly. This is not a clean
+environment reproduction.
+
+From repository root with the observed environment active:
+python -m scripts.classification_baselines
+python -m scripts.train_lora
+python -m scripts.classification_baselines --test
+python -m scripts.train_lora --test
+python -m unittest discover -s tests -v
+ruff check scripts tests
+ruff format --check scripts tests
+
+LIMITATIONS
+No independent reviewer, temporal or unseen-repository test, semantic duplicate
+audit, prediction-level error study, confidence calibration, or production
+latency measurement has been performed. Dataset rights remain unresolved for
+redistribution. Do not promote aggregate metrics to production claims. A clean
+environment reproduction and resolution or explicit acceptance of its limits are
+needed before asserting this phase meets the reproducibility gate.
