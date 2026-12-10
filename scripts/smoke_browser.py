@@ -23,6 +23,19 @@ def main() -> None:
             expect(page.get_by_text("Abstained.", exact=False)).to_be_visible()
             expect(page.locator("#label")).to_have_text("bug")
             expect(page.locator("#evidence")).to_be_hidden()
+            page.get_by_role("button", name="Switch to dark mode").click()
+            if page.locator("html").get_attribute("data-theme") != "dark":
+                raise AssertionError("Dark mode did not activate.")
+            page.reload()
+            if page.locator("html").get_attribute("data-theme") != "dark":
+                raise AssertionError("The selected theme did not persist.")
+            page.get_by_role("link", name="Classification evaluation").click()
+            expect(
+                page.get_by_role("heading", name="Classification evaluation")
+            ).to_be_visible()
+            expect(page.get_by_text("0.724", exact=True)).to_be_visible()
+            page.get_by_label("Split").select_option("validation")
+            expect(page.get_by_text("0.749", exact=True)).to_be_visible()
             if not page.evaluate("document.documentElement.scrollWidth <= innerWidth"):
                 raise AssertionError("The workspace overflows the mobile viewport.")
         finally:
