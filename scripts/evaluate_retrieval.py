@@ -33,7 +33,11 @@ _STOP = frozenset(
 )
 _INTENTS = {
     "fragment-wrapper": r"does (?:a )?(?:react )?fragment (?:add|create) (?:a )?wrapper(?: node| element)?",
-    "fragment-key": r"how (?:do|can) i (?:pass|add|set) (?:a )?key (?:to|on) (?:a )?fragment",
+    "fragment-key": (
+        r"how (?:do|can) i (?:pass|add|set) (?:a )?key (?:to|on) (?:a )?fragment"
+        r"|can i (?:keep|use) (?:the )?(?:short|shorthand) fragment syntax"
+        r" and (?:still )?(?:attach|add|pass|set) (?:a )?key"
+    ),
     "hydration-warning": r"how (?:far|deep) does suppresshydrationwarning apply",
     "tab-index": r"what does tabindex (?:change|control|do)",
 }
@@ -199,7 +203,7 @@ def main() -> None:
                 citations,
                 excerpts,
             )
-            for kind in ("synthetic", "curated")
+            for kind in ("synthetic", "curated", "followup")
         }
         for name, rank in rankers.items()
     }

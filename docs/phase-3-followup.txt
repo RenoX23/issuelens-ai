@@ -1,0 +1,25 @@
+IssueLens Phase 3 follow-up
+
+The three issue references below were read before the measurement. Queries are
+paraphrases, and all labels are self-reviewed against the same four passages.
+
+* https://github.com/react/react/issues/13848 asks about adding a key while
+  using Fragment shorthand. The pinned Fragment caveat supports switching to
+  explicit Fragment syntax. The issue discussion agrees with the passage.
+* https://github.com/react/react/issues/15187 concerns legacy browser SVG
+  hydration behavior. The warning documentation is relevant background, but
+  it does not establish the browser-specific cause or fix.
+* https://github.com/react/react/issues/23381 concerns React 18 recovery for
+  nested server rendering. The common-prop reference is relevant to the
+  question, but it cannot establish the requested recovery behavior.
+
+On first use of these cases, both retrievers hit a relevant passage for 3/3.
+Both abstained on the two unsupported cases and refused the single answerable
+case. After broadening the question form for explicit vs shorthand Fragment
+keys, both hit 3/3, produced one supported excerpt out of one, and abstained
+on 2/2, with 0/1 false refusals. The second run is a regression result.
+
+Verdict: pilot acceptance checks are verified. General issue coverage remains
+BLOCKED. The follow-up covers one answerable real issue, it exposed a false
+refusal, and it has no independent adjudication. Retain the scope limit in
+the demo and collect untouched answerable cases before making coverage claims.

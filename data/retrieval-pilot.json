@@ -16,6 +16,9 @@
     {"id": "keyword-decoy", "kind": "synthetic", "query": "Can tabIndex restore a lost database connection?", "relevant": [], "answerable": false},
     {"id": "mixed-intent", "kind": "synthetic", "query": "Does Fragment add a wrapper and how do I pass a key?", "relevant": ["fragment-wrapper", "fragment-key"], "answerable": false},
     {"id": "issue-24424", "kind": "curated", "source": "https://github.com/react/react/issues/24424", "query": "Why does React 17 Fragment lack an option to set raw HTML?", "relevant": ["fragment-wrapper"], "answerable": false},
-    {"id": "issue-27285", "kind": "curated", "source": "https://github.com/react/react/issues/27285", "query": "What caused a duplicate node identifier in the React DevTools store?", "relevant": [], "answerable": false}
+    {"id": "issue-27285", "kind": "curated", "source": "https://github.com/react/react/issues/27285", "query": "What caused a duplicate node identifier in the React DevTools store?", "relevant": [], "answerable": false},
+    {"id": "issue-13848", "kind": "followup", "source": "https://github.com/react/react/issues/13848", "query": "Can I keep the short Fragment syntax and still attach a key?", "relevant": ["fragment-key"], "answerable": true},
+    {"id": "issue-15187", "kind": "followup", "source": "https://github.com/react/react/issues/15187", "query": "Why do SVG icons trigger a server markup mismatch in Edge and Internet Explorer even with suppressHydrationWarning?", "relevant": ["hydration-warning"], "answerable": false},
+    {"id": "issue-23381", "kind": "followup", "source": "https://github.com/react/react/issues/23381", "query": "Can React skip client recovery for nested server-rendered breakpoints using suppressHydrationWarning?", "relevant": ["hydration-warning"], "answerable": false}
   ]
 }
