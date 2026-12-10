@@ -18,6 +18,11 @@ Fragment question. Try **DevTools crash on startup** to see a bug suggestion
 and an abstention. The API reference is at `/docs` and the health endpoint
 is at `/health`.
 
+The sidebar opens classification and retrieval evaluation alongside the
+triage workspace. The classification split selector reads recorded metrics.
+The theme button switches between light and dark mode and remembers the choice
+in the browser.
+
 With Docker running, the Compose entry point is
 ``docker compose up --build``. The local setup needs no credentials,
 benchmark download, or trained weights.
