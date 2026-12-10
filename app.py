@@ -53,6 +53,11 @@ class LimitTriageBody:
 app = FastAPI(title="IssueLens", version="0.1.0")
 app.add_middleware(LimitTriageBody)
 app.mount("/assets", StaticFiles(directory=WEB), name="assets")
+app.mount(
+    "/results",
+    StaticFiles(directory=ROOT / "results" / "classification"),
+    name="results",
+)
 
 
 class Issue(BaseModel):

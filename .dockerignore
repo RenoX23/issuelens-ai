@@ -7,3 +7,6 @@
 !web/*
 !data/
 !data/demo-passages.json
+!results/
+!results/classification/
+!results/classification/*.json

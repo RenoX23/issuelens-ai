@@ -27,6 +27,12 @@ class AppTests(unittest.TestCase):
         self.assertIn("default-src 'self'", response.headers["content-security-policy"])
         self.assertEqual(self.client.get("/assets/workspace.js").status_code, 200)
         self.assertEqual(self.client.get("/health").json(), {"status": "ok"})
+        result = self.client.get("/results/baselines-test.json")
+        self.assertEqual(result.status_code, 200)
+        self.assertAlmostEqual(
+            result.json()["tfidf_logistic"]["overall"]["macro avg"]["f1-score"],
+            0.7244325760880068,
+        )
 
     def test_evidence_uses_pinned_source(self) -> None:
         response = self.client.post(
