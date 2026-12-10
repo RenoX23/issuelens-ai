@@ -17,6 +17,7 @@ secrets*
 # Local data, environments, and Python caches
 data/raw/
 .venv/
+.venv-release/
 __pycache__/
 .pytest_cache/
 .ruff_cache/

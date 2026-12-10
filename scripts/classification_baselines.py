@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import re
 from pathlib import Path
 
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -11,6 +10,7 @@ from sklearn.metrics import classification_report
 from sklearn.pipeline import make_pipeline
 
 from scripts.classification_data import prepare
+from scripts.issue_rules import rule_label
 
 LABELS = ["bug", "feature", "question"]
 
@@ -18,16 +18,6 @@ LABELS = ["bug", "feature", "question"]
 def issue_text(row: dict[str, str]) -> str:
     """Build bounded input without repository or label metadata."""
     return (row["title"] + "\n" + row["body"])[:4000]
-
-
-def rule_label(text: str) -> str:
-    """Apply a fixed keyword baseline with question as the default."""
-    text = text.casefold()
-    if re.search(r"\b(bug|error|exception|crash|fail(?:ed|ure|ing)?)\b", text):
-        return "bug"
-    if re.search(r"\b(feature|enhancement|request|proposal)\b", text):
-        return "feature"
-    return "question"
 
 
 def report(rows: list[dict[str, str]], predictions: list[str]) -> dict:

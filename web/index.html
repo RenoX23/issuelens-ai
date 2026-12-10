@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IssueLens · React issue triage</title>
+  <link rel="stylesheet" href="/assets/workspace.css">
+  <script src="/assets/workspace.js" defer></script>
+</head>
+<body>
+  <header><strong>IssueLens<span>.</span></strong><a href="/docs">API reference ↗</a></header>
+  <main>
+    <p class="eyebrow">REACT DOCUMENTATION</p>
+    <h1>Issue triage</h1>
+    <p class="intro">Review a suggested label and the documentation that supports a triage decision.</p>
+    <div class="workspace">
+      <form id="issue">
+        <div class="panel-title"><h2>Issue details</h2><button type="button" id="example">Load example</button></div>
+        <label for="title">Title</label>
+        <input id="title" name="title" required maxlength="240" placeholder="What is the issue about?">
+        <label for="description">Description <small>Optional</small></label>
+        <textarea id="description" name="description" maxlength="3500" rows="8" placeholder="Add context or describe what you observed."></textarea>
+        <button type="submit" id="submit">Analyze issue <span aria-hidden="true">→</span></button>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+      <section class="result" aria-live="polite" aria-labelledby="result-title">
+        <h2 id="result-title">Triage result</h2>
+        <p id="status">Submit an issue to see a suggested label and available evidence.</p>
+        <div id="report" hidden>
+          <p class="label-line">Suggested label <strong id="label"></strong></p>
+          <p>Keyword rules · Human review required</p>
+          <div id="evidence" hidden>
+            <h3>Documentation excerpt</h3>
+            <blockquote id="excerpt"></blockquote>
+            <a id="source">Open pinned source ↗</a>
+            <p class="credit">React documentation contributors · <a id="license">CC BY 4.0</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
