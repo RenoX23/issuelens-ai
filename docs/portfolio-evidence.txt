@@ -1,0 +1,22 @@
+IssueLens portfolio evidence
+
+Use these project bullets with the accompanying evidence.
+
+* Built a FastAPI workspace that suggests bug, feature, or question labels and
+  returns line-linked React documentation excerpts or abstains, with 16
+  automated tests covering data checks, retrieval guardrails, and HTTP behavior.
+  Evidence: app.py, web/, tests/, and docs/release-verification.txt.
+* Benchmarked three CPU classification approaches across five repositories on
+  the previously exposed 1,500-issue NLBSE test split. TF-IDF reached 0.724
+  macro-F1, compared with 0.453 for keyword rules and 0.401 for BERT-tiny LoRA.
+  Evidence: docs/phase-2-classification.txt and results/classification/.
+* Compared keyword retrieval and a LlamaIndex vector index against four pinned
+  React passages. Documented a real issue false refusal and the policy change
+  it prompted, with results before and after the change.
+  Evidence: data/retrieval-pilot.json and docs/phase-3-followup.txt.
+
+Claim review: the benchmark has known duplication and prior exposure. The app
+runs the keyword baseline. Retrieval cases are small and self-reviewed, and
+test metrics cannot substantiate production quality. Public hosting and
+real-browser verification are pending. These bullets are ready to use for the
+local prototype. The full Phase 5 release review remains pending.

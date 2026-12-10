@@ -1,0 +1,22 @@
+IssueLens release verification
+
+The local release candidate includes the FastAPI service, browser workspace
+assets, a four-passage evidence bundle, Docker and Compose recipes, and CI.
+Release scope is a limited React triage demonstration. It uses keyword rules.
+
+Verified: a fresh Windows virtual environment installed requirements-app.txt
+with no ML packages or dataset required. pip check passed. Uvicorn served the
+page, assets, health response and POST intake. A Node JavaScript smoke check
+exercised page handlers with a simulated DOM against the running fresh server.
+It checked the example, pinned citation, abstention, validation and form reset.
+The 16 Python tests passed, Ruff lint and format passed, node --check passed,
+and docker compose config --quiet parsed the Compose configuration.
+
+Open: the headless Chromium executable failed to load a Windows DLL, so visual
+and real-browser behavior are unverified. The local Docker daemon was unavailable.
+The container build and smoke test are included in CI. No authenticated public
+FastAPI hosting target was available in this session. A public deployment and
+its anonymous access remain unverified.
+
+Verdict: local API and UI script integration verified. Phase 4 release gate
+remains BLOCKED on browser, container and public hosting verification.

@@ -1,0 +1,52 @@
+IssueLens
+=========
+
+IssueLens is a CPU-first issue triage prototype for React maintainers. Submit
+an issue to get a suggested type and either a cited React documentation
+excerpt or an abstention. A maintainer reviews every result.
+
+Run locally
+-----------
+
+In a Python 3.11+ virtual environment, run::
+
+    python -m pip install -r requirements-app.txt
+    python -m uvicorn app:app --host 127.0.0.1 --port 8000 --no-access-log
+
+Open http://127.0.0.1:8000 and select **Load example** to try a supported
+Fragment question. Try **DevTools crash on startup** to see a bug suggestion
+and an abstention. The API reference is at `/docs` and the health endpoint
+is at `/health`.
+
+With Docker running, the Compose entry point is
+``docker compose up --build``. The local setup needs no credentials,
+benchmark download, or trained weights.
+
+How it works
+------------
+
+The FastAPI service validates the title and description, applies the keyword
+classifier, and searches four passages from two pinned React docs. A narrow
+question policy decides when the matching source supports an excerpt. The
+workspace displays the excerpt with its source and license. Unknown question
+forms and specific diagnoses generally lead to abstention. The keyword label
+can miss variants such as “crashes”. Model confidence is uncalibrated.
+
+Evidence
+--------
+
+* `Classification report <docs/phase-2-classification.txt>`_. In an offline
+  comparison on the previously exposed 1,500-row benchmark test, macro-F1 was
+  0.724 for TF-IDF, 0.453 for keyword rules, and 0.401 for BERT-tiny with LoRA.
+  The app uses the keyword rules while data and artifact rights remain open.
+* `Retrieval pilot <docs/phase-3-retrieval.txt>`_ and
+  `follow-up <docs/phase-3-followup.txt>`_. These small, self-reviewed cases
+  show how the prototype behaves, with limited evidence for real issue coverage.
+* `Release verification <docs/release-verification.txt>`_ and
+  `portfolio claims <docs/portfolio-evidence.txt>`_ describe what was measured
+  and which checks remain open.
+
+Documentation excerpts are attributed to the React documentation contributors
+under `CC BY 4.0 <https://creativecommons.org/licenses/by/4.0/>`_. The app
+includes links to the exact source lines. Raw benchmark issues and trained
+weights are kept out of the repository.
