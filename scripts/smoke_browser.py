@@ -6,7 +6,7 @@ from playwright.sync_api import expect, sync_playwright
 def main() -> None:
     """Exercise the citation, abstention, and mobile layout in a real browser."""
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = playwright.chromium.launch(channel="chrome")
         try:
             page = browser.new_page(viewport={"width": 390, "height": 844})
             page.goto("http://127.0.0.1:8000/", wait_until="domcontentloaded")
