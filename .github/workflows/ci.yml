@@ -1,0 +1,28 @@
+name: Verify IssueLens
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-app.txt scikit-learn==1.9.1 httpx==0.29.0 ruff==0.16.6
+      - run: python -m pip check
+      - run: ruff check app.py scripts tests
+      - run: ruff format --check app.py scripts tests
+      - run: python -m unittest discover -s tests -v
+      - run: node --check web/workspace.js
+      - run: docker build --tag issuelens:ci .
+      - name: Smoke test the container
+        run: |
+          container=$(docker run -d -p 127.0.0.1:8000:8000 issuelens:ci)
+          trap 'docker rm -f "$container" >/dev/null' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused http://127.0.0.1:8000/health
+          curl --fail --silent --show-error http://127.0.0.1:8000/ | grep 'Issue triage'
+          curl --fail --silent --show-error -H 'Content-Type: application/json' \
+            -d '{"title":"Does a React Fragment add a wrapper node?"}' \
+            http://127.0.0.1:8000/api/triage | grep '"status":"evidence_found"'

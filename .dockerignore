@@ -1,0 +1,9 @@
+**
+!app.py
+!requirements-app.txt
+!scripts/
+!scripts/*.py
+!web/
+!web/*
+!data/
+!data/demo-passages.json
