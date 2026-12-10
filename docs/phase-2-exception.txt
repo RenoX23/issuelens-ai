@@ -1,0 +1,13 @@
+Phase 2 exception
+
+The user instructed the project to proceed on 2026-12-10 despite the existing
+Phase 1 blocked verdict. This is an exception to the phase gate, not a finding
+that Phase 1 passed or a grant of rights from third parties.
+
+The benchmark organizer describes the dataset as intended for training and
+evaluation. Raw source data is stored in ignored local files, not committed or
+republished. The benchmark LICENSE is empty and underlying issue rights are
+unresolved; public redistribution requires a separate rights assessment.
+Documentation mapping pilot judgments are exploratory and self-reviewed.
+Previously reported benchmark test results have already exposed test performance;
+they must not be described as an untouched first-use evaluation.
