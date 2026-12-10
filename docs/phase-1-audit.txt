@@ -1,0 +1,68 @@
+IssueLens Phase 1 data audit, 2026-12-10
+
+VERDICT: BLOCKED. Source revisions and file hashes are pinned, but underlying
+issue redistribution rights are unresolved and reviewed mappings do not yet
+support a credible retrieval evaluation. This is self-review, not independent.
+
+BENCHMARK
+Source: https://github.com/nlbse2024/issue-report-classification
+Revision and exact file hashes: data/benchmark-manifest.json.
+The upstream LICENSE file at that revision is zero bytes, so no license grant
+can be derived from it. The competition README permits participation and asks
+for citations; it does not establish rights to redistribute every issue.
+The issue texts originate with individual contributors. GitHub terms and
+project-specific terms must be assessed for the intended use; do not equate
+public availability with blanket redistribution permission.
+
+The upstream extraction notebook maps project-specific labels to three classes,
+selects closed issues, excludes conflicting mapped labels and missing title or
+body, and alternates rows into train and test after sorting by creation date
+within the source queries. Labels are repository metadata, not independently
+validated ground truth. Templates can contain contradictory label hints: one
+feature-labeled training example uses a bug template. TensorFlow's support label
+is mapped to question, and OpenCV's question label includes invalid tracker;
+class meaning and operational populations differ across repositories.
+
+python scripts/audit_dataset.py data/raw/issues_train.csv data/raw/issues_test.csv
+reports 1,500 rows per split, 500 per class and 300 per repository in each.
+Normalized repo/title/body matching finds one duplicate excess in each split and
+three distinct cross-split matches. It does not detect semantic near duplicates,
+templates, revisions of an issue, or identical text across repositories. The
+files have created_at but no issue number or URL. The alternating split is not a
+future-time holdout and does not test unseen repositories. Preserve the provided
+test split and disclose contamination; decide and preregister separate clean,
+grouped or temporal evaluations without quietly altering benchmark comparisons.
+The earlier exploratory baseline already accessed the test labels and score;
+the test is therefore not pristine for this project. Do not tune to that score.
+
+DOCUMENTATION CANDIDATE
+React documentation candidate and page hashes: data/documentation-manifest.json.
+The candidate is associated with one benchmark repository; its documentation
+license is CC BY 4.0 and requires attribution and other applicable conditions.
+The current pinned snapshot postdates these historical reports. Version-specific
+claims cannot be assumed valid for old issues. Check per-file assets and notices.
+
+Manual exploratory review, not gold judgments (1-based CSV data-row indices):
+* Train row 201, React question about Fragment and an HTML property: the pinned
+  Fragment reference describes its purpose and supported props, and the common
+  DOM component reference describes that HTML property. Both are topically
+  relevant; no claim is made that they fully answer the historical question.
+* Train row 1, React DevTools bug with a private application and limited
+  reproduction: the two reviewed general API pages do not establish its cause
+  or resolution. This supports abstention for those pages, not a claim that no
+  relevant documentation exists anywhere in the corpus.
+These are two self-reviewed exploratory cases, not an independently reviewed,
+representative relevance set. Exhaustive corpus inspection, stable original
+issue identifiers, multiple annotators or a documented adjudication procedure,
+and a separate set of answerable and unanswerable cases remain needed. The
+classification labels alone do not provide relevance judgments or claim support.
+
+CHECKS AND LIMITATIONS
+The audit script and synthetic tests use only the Python standard library. Ruff
+checks and Python unittest are available; global pytest currently fails to import
+pygments. No app build or type checker is configured. Raw source files stay in
+ignored data/raw; check hashes against manifests when obtaining them. No remote
+push, application, model evaluation, or deployment is claimed here.
+
+NEXT: Establish source rights and develop a traceable, independently reviewed
+mapping pilot before reassessing the phase gate. Do not start Phase 2 yet.
