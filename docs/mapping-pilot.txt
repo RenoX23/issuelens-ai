@@ -1,0 +1,42 @@
+IssueLens exploratory mapping pilot
+Reviewed: 2026-12-10; one reviewer (Codex), no independent adjudication.
+
+PURPOSE AND SCOPE
+Check whether real benchmark issues can be matched to pinned documentation
+passages without asserting that the passages resolve the issue. These are two
+convenience examples from the training split, not a representative test set.
+The reviewed documentation universe here is only the two files in the
+documentation manifest; no corpus-wide negative judgment is made.
+
+REPRODUCIBILITY
+Benchmark revision and hashes: data/benchmark-manifest.json. Data row numbers
+are 1-based excluding the CSV header. GitHub issue records matched the benchmark
+title, creation time, and body when checked on 2026-12-10; current issue pages
+can change. Documentation revision and hashes: data/documentation-manifest.json.
+Source links below point at that fixed documentation commit. Line numbers refer
+to the original UTF-8 files, not rendered pages.
+
+CASE A: train row 201; https://github.com/react/react/issues/24424
+Issue concerns Fragment and dangerouslySetInnerHTML, and states React 17.
+Passage A1: https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/Fragment.md#L7-L9
+Judgment: relevant. Supports that a Fragment groups elements without a wrapper;
+it does not establish why the requested property is unavailable in React 17.
+Passage A2: https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react-dom/components/common.md#L31
+Judgment: relevant. Describes the property on common DOM components and warns
+of XSS risk; it does not establish an appropriate fix for this specific issue.
+Disposition: partial conceptual evidence only; do not assert the historical
+reason or prescribe a resolution. The pinned snapshot postdates the issue.
+
+CASE B: train row 1; https://github.com/react/react/issues/27285
+Issue describes a DevTools error, with a private application and limited steps.
+Passages A1 and A2 are not responsive to the reported DevTools store error.
+Disposition: abstain on cause or resolution from these passages. This is not a
+claim that no other documentation could be relevant or the issue is unanswerable.
+
+LIMITATIONS AND NEXT REVIEW
+Neither case is a validated positive or negative retrieval benchmark example.
+An independent reviewer should inspect the full issues and pinned passages,
+record agreement or disagreement with reasons, and assess version applicability.
+A later evaluation needs a defined corpus, case selection protocol, additional
+cases, passage-level relevance and claim support, and adjudication. Do not use
+these two examples to report retrieval accuracy or generalization.
