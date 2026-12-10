@@ -1,0 +1,24 @@
+# Local project instructions and notes
+*.md
+*.MD
+
+# Credentials and local configuration
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*
+secrets*
+
+# Local data, environments, and Python caches
+data/raw/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
