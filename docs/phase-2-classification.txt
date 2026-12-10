@@ -1,8 +1,10 @@
 IssueLens Phase 2 classification experiment, 2026-12-10
 
-VERDICT: BLOCKED pending clean-environment reproduction and source-rights review.
-Phase 1 remains BLOCKED and the user authorized proceeding with this exception;
-see docs/phase-2-exception.txt. This is self-review, not independent review.
+VERDICT: PASS for the specified classification comparison on the observed Windows
+setup, subject to the limitations below. Phase 1 remains BLOCKED and the user
+authorized proceeding with that exception; see docs/phase-2-exception.txt. This
+is self-review, not independent review. Source rights are not cleared by this
+verdict.
 
 SPLITS AND METHOD
 Pinned inputs are verified against data/benchmark-manifest.json. Remove the four
@@ -40,15 +42,18 @@ latency or deployment measurements, and omit model loading and tokenization.
 
 ENVIRONMENT AND COMMANDS
 Observed: Python 3.11.3 on Windows, package versions in
-requirements-classification.txt; those top-level versions were read from the
-existing feasibility environment. A clean install, transitive lock, and other
-platforms have not been verified. The torch +cpu build needs a suitable wheel
-source. The pinned model config and weights must exist in the local Hugging Face
+requirements-classification.txt. A fresh local virtual environment was installed
+with the following commands and reproduced all per-class and per-repository
+validation and test metrics for the three approaches exactly:
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-classification.txt --extra-index-url https://download.pytorch.org/whl/cpu
+The resulting full package snapshot is requirements-classification-lock.txt;
+installing from that snapshot and other platforms are not verified. The
+pinned model config and weights must exist in the local Hugging Face
 cache and vocabulary in data/raw/bert-tiny/vocab.txt; all three are hash-checked.
 Raw benchmark files belong in data/raw/ and are never committed.
-The LoRA validation run was repeated in this same environment after adding model
-hash checks; its full aggregate metrics matched exactly. This is not a clean
-environment reproduction.
+The clean environment used the previously downloaded, hash-checked local inputs;
+the data and model downloads themselves were not replayed in that check.
 
 From repository root with the observed environment active:
 python -m scripts.classification_baselines
@@ -63,6 +68,5 @@ LIMITATIONS
 No independent reviewer, temporal or unseen-repository test, semantic duplicate
 audit, prediction-level error study, confidence calibration, or production
 latency measurement has been performed. Dataset rights remain unresolved for
-redistribution. Do not promote aggregate metrics to production claims. A clean
-environment reproduction and resolution or explicit acceptance of its limits are
-needed before asserting this phase meets the reproducibility gate.
+redistribution. Do not promote aggregate metrics to production claims. Phase 3
+requires a separate explicit proceed instruction.
