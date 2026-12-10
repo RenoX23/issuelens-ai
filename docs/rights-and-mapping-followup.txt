@@ -1,0 +1,37 @@
+IssueLens Phase 1 follow-up, 2026-12-10
+
+RIGHTS
+The competition README explicitly invites training and evaluation using the
+provided data: https://github.com/nlbse2024/issue-report-classification
+That stated research purpose is evidence of intended benchmark use, not by itself
+an explicit license for republishing the compilation or all underlying content.
+The pinned benchmark LICENSE is empty. GitHub's current terms distinguish public
+viewing and service-based reproduction from additional license grants, and say
+content added to a licensed repository is generally licensed under that
+repository's terms, subject to separate agreements:
+https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content
+Whether those provisions and each original project's license cover the intended
+off-platform redistribution and downstream uses requires issue-specific analysis.
+Do not assume either a blanket permission or a blanket prohibition. Keep raw
+benchmark text out of published artifacts pending clearance. No legal conclusion
+or permission from the dataset authors has been obtained.
+
+MAPPING PILOT
+The two React training cases in phase-1-audit.txt were traced to original issues
+and matched by title, creation timestamp, and exact body against the GitHub API.
+These checks were made on 2026-12-10. Issue content may later be edited or removed;
+the pinned CSV hashes fix the benchmark input, not the current GitHub response.
+One topically relevant case and one insufficient-evidence case remain exploratory
+examples, not a measured retrieval set. The candidate documentation snapshot is
+newer than the issues, and a page that explains a concept does not prove it
+answers the specific issue. A defensible pilot needs a defined documentation
+corpus, historically appropriate version policy, independently reviewed issue
+selection, passage-level relevance and support judgments, explicit uncertainty,
+and documented review or adjudication. A negative judgment must not be generalized
+from two inspected pages to the complete corpus.
+
+DECISION
+Phase 1 remains BLOCKED: the requested source-rights determination and reviewed
+mapping evidence do not yet meet the gate. Asking a rights holder or obtaining a
+suitable alternative with explicit permissions requires an external response;
+no message has been sent. No Phase 2 work is authorized by this verdict.

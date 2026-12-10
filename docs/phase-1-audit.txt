@@ -43,14 +43,21 @@ The current pinned snapshot postdates these historical reports. Version-specific
 claims cannot be assumed valid for old issues. Check per-file assets and notices.
 
 Manual exploratory review, not gold judgments (1-based CSV data-row indices):
-* Train row 201, React question about Fragment and an HTML property: the pinned
+* Train row 201, https://github.com/react/react/issues/24424, React question
+  about Fragment and an HTML property: the pinned
   Fragment reference describes its purpose and supported props, and the common
   DOM component reference describes that HTML property. Both are topically
   relevant; no claim is made that they fully answer the historical question.
-* Train row 1, React DevTools bug with a private application and limited
+* Train row 1, https://github.com/react/react/issues/27285, React DevTools bug
+  with a private application and limited
   reproduction: the two reviewed general API pages do not establish its cause
   or resolution. This supports abstention for those pages, not a claim that no
   relevant documentation exists anywhere in the corpus.
+On 2026-12-10 the GitHub API returned exact title, creation timestamp and body
+matches for both rows. Title alone is insufficient: other DevTools reports use
+the same title. These links establish traceability for these two records only;
+they do not establish a complete, stable mapping for the whole dataset.
+
 These are two self-reviewed exploratory cases, not an independently reviewed,
 representative relevance set. Exhaustive corpus inspection, stable original
 issue identifiers, multiple annotators or a documented adjudication procedure,
