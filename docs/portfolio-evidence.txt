@@ -17,6 +17,7 @@ Use these project bullets with the accompanying evidence.
 
 Claim review: the benchmark has known duplication and prior exposure. The app
 runs the keyword baseline. Retrieval cases are small and self-reviewed, and
-test metrics cannot substantiate production quality. Public hosting and
-real-browser verification are pending. These bullets are ready to use for the
-local prototype. The full Phase 5 release review remains pending.
+test metrics cannot substantiate production quality. GitHub Actions verified
+the Docker container and Chrome workflow. These bullets are ready to use for
+the local prototype. The full Phase 5 release review awaits a verified public
+deployment.

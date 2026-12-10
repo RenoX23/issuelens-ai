@@ -12,11 +12,14 @@ It checked the example, pinned citation, abstention, validation and form reset.
 The 16 Python tests passed, Ruff lint and format passed, node --check passed,
 and docker compose config --quiet parsed the Compose configuration.
 
-Open: the headless Chromium executable failed to load a Windows DLL, so visual
-and real-browser behavior are unverified. The local Docker daemon was unavailable.
-The container build and smoke test are included in CI. No authenticated public
-FastAPI hosting target was available in this session. A public deployment and
-its anonymous access remain unverified.
+GitHub Actions run 48599112544 at 5c4f81b passed the Linux Docker build and
+container smoke test, including a real Chrome check at 390 pixels wide. The
+browser selected the example, displayed a pinned citation, then showed an
+abstention with a bug label for an unsupported report. The Windows headless
+executable failed to load a DLL and the local Docker daemon was unavailable.
+https://github.com/RenoX23/issuelens-ai/actions/runs/48599112544
 
-Verdict: local API and UI script integration verified. Phase 4 release gate
-remains BLOCKED on browser, container and public hosting verification.
+Verdict: local API, container and Chrome flow verified. Phase 4 remains BLOCKED
+on public hosting. An authenticated FastAPI or container host is needed to
+publish the release and check anonymous access. The public GitHub repository
+contains the source and evaluation reports.
