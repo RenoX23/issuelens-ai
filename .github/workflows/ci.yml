@@ -17,6 +17,10 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: node --check web/workspace.js
       - run: docker build --tag issuelens:ci .
+      - name: Prepare Chromium
+        run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
       - name: Smoke test the container
         run: |
           container=$(docker run -d -p 127.0.0.1:8000:8000 issuelens:ci)
@@ -26,3 +30,4 @@ jobs:
           curl --fail --silent --show-error -H 'Content-Type: application/json' \
             -d '{"title":"Does a React Fragment add a wrapper node?"}' \
             http://127.0.0.1:8000/api/triage | grep '"status":"evidence_found"'
+          python -m scripts.smoke_browser
