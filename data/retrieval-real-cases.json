@@ -1,0 +1,32 @@
+[
+  {
+    "id": "react-24502",
+    "source": "https://github.com/react/react/issues/24502",
+    "query": "Bug: useEffect runs twice when a component mounts in StrictMode development",
+    "expected_path": "reference/react/useEffect.md"
+  },
+  {
+    "id": "react-17069",
+    "source": "https://github.com/react/react/issues/17069",
+    "query": "The controlled input warning appears after an undefined input value changes to a string",
+    "expected_path": "reference/react-dom/components/input.md"
+  },
+  {
+    "id": "react-8561",
+    "source": "https://github.com/react/react/issues/8561",
+    "query": "Pasting into a textarea then calling setState leaves the previous state value",
+    "expected_path": "reference/react/Component.md"
+  },
+  {
+    "id": "react-27848",
+    "source": "https://github.com/react/react/issues/27848",
+    "query": "Scripts in dangerouslySetInnerHTML cause hydrateRoot to rerender when server and client HTML differ",
+    "expected_path": "reference/react-dom/client/hydrateRoot.md"
+  },
+  {
+    "id": "react-24610",
+    "source": "https://github.com/react/react/issues/24610",
+    "query": "React 18 hydrateRoot render produces hydration error even when server markup matches",
+    "expected_path": "reference/react-dom/client/hydrateRoot.md"
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "hit_at_3": 4,
+  "baseline_hit_at_3": 4,
+  "total": 5,
+  "cases": [
+    {
+      "id": "react-24502",
+      "source": "https://github.com/react/react/issues/24502",
+      "expected_path": "src/content/reference/react/useEffect.md",
+      "retrieved_paths": [
+        "src/content/reference/react/useEffect.md",
+        "src/content/reference/react/StrictMode.md",
+        "src/content/reference/react/Component.md"
+      ],
+      "hit": true,
+      "baseline_hit": true
+    },
+    {
+      "id": "react-17069",
+      "source": "https://github.com/react/react/issues/17069",
+      "expected_path": "src/content/reference/react-dom/components/input.md",
+      "retrieved_paths": [
+        "src/content/reference/react-dom/components/input.md",
+        "src/content/learn/reacting-to-input-with-state.md",
+        "src/content/reference/react-dom/components/textarea.md"
+      ],
+      "hit": true,
+      "baseline_hit": true
+    },
+    {
+      "id": "react-8561",
+      "source": "https://github.com/react/react/issues/8561",
+      "expected_path": "src/content/reference/react/Component.md",
+      "retrieved_paths": [
+        "src/content/reference/react-dom/components/textarea.md",
+        "src/content/learn/extracting-state-logic-into-a-reducer.md",
+        "src/content/reference/eslint-plugin-react-hooks/lints/set-state-in-effect.md"
+      ],
+      "hit": false,
+      "baseline_hit": true
+    },
+    {
+      "id": "react-27848",
+      "source": "https://github.com/react/react/issues/27848",
+      "expected_path": "src/content/reference/react-dom/client/hydrateRoot.md",
+      "retrieved_paths": [
+        "src/content/reference/react-dom/client/hydrateRoot.md",
+        "src/content/reference/rsc/use-client.md",
+        "src/content/reference/rsc/server-components.md"
+      ],
+      "hit": true,
+      "baseline_hit": false
+    },
+    {
+      "id": "react-24610",
+      "source": "https://github.com/react/react/issues/24610",
+      "expected_path": "src/content/reference/react-dom/client/hydrateRoot.md",
+      "retrieved_paths": [
+        "src/content/reference/react-dom/client/hydrateRoot.md",
+        "src/content/learn/writing-markup-with-jsx.md",
+        "src/content/reference/rsc/server-functions.md"
+      ],
+      "hit": true,
+      "baseline_hit": true
+    }
+  ]
+}
