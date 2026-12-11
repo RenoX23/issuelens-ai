@@ -13,11 +13,13 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from scripts.evaluate_retrieval import _brief, _rank
 from scripts.issue_rules import Label, rule_label
+from scripts.react_search import ReactSearch
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
 CORPUS = json.loads((ROOT / "data" / "demo-passages.json").read_text(encoding="utf-8"))
 EXCERPTS = {key: value["excerpt"] for key, value in CORPUS.items()}
+SEARCH = ReactSearch(ROOT / "data" / "react-corpus.json")
 
 
 class LimitTriageBody:
@@ -119,9 +121,14 @@ def triage(issue: Issue) -> Triage:
     text = "\n".join(part for part in (issue.title, issue.description) if part)
     ranked = _rank(text, EXCERPTS)
     key = _brief(text, ranked)
+    matches = SEARCH.search(text)
     return Triage(
         label=rule_label(text),
         status="evidence_found" if key else "abstained",
         evidence=Evidence(**CORPUS[key]) if key else None,
-        related_documents=[Evidence(**CORPUS[item]) for item in ranked if item != key],
+        related_documents=[
+            Evidence(excerpt=match["excerpt"], source=match["source"])
+            for match in matches
+            if key is None or match["source"] != CORPUS[key]["source"]
+        ],
     )

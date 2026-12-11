@@ -7,6 +7,7 @@
 !web/*
 !data/
 !data/demo-passages.json
+!data/react-corpus.json
 !results/
 !results/classification/
 !results/classification/*.json

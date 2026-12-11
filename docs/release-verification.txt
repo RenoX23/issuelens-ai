@@ -1,7 +1,8 @@
 IssueLens release verification
 
-The local release candidate includes the FastAPI service, browser workspace
-assets, a four-passage evidence bundle, Docker and Compose recipes, and CI.
+The earlier release candidate included a four-passage evidence bundle. The
+subsequent React search rebuild uses the broader pinned documentation corpus.
+Previous container and browser results below apply to the earlier revision.
 Release scope is a limited React triage demonstration. It uses keyword rules.
 
 Verified: a fresh Windows virtual environment installed requirements-app.txt

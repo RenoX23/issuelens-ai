@@ -22,6 +22,28 @@ class AppTests(unittest.TestCase):
         self.assertTrue(result["related_documents"])
         self.assertIn("react.dev/blob/", result["related_documents"][0]["source"])
 
+    def test_pods_do_not_return_react_documentation(self) -> None:
+        response = self.client.post(
+            "/api/triage",
+            json={"title": "The pods are failing", "description": "errors are coming"},
+        )
+        self.assertEqual(response.json()["related_documents"], [])
+
+    def test_natural_react_issue_returns_useeffect_documentation(self) -> None:
+        response = self.client.post(
+            "/api/triage",
+            json={
+                "title": "Why does useEffect run twice?",
+                "description": "My React app calls the effect twice when Strict Mode is enabled.",
+            },
+        )
+        self.assertTrue(
+            any(
+                "useEffect.md" in item["source"]
+                for item in response.json()["related_documents"]
+            )
+        )
+
     def test_rejects_oversized_request_before_parsing(self) -> None:
         response = self.client.post(
             "/api/triage",

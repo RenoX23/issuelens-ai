@@ -18,9 +18,11 @@ def main() -> None:
                 "href",
                 "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/Fragment.md#L7",
             )
-            page.get_by_role("textbox", name="Title").fill("DevTools crash on startup")
+            page.get_by_role("textbox", name="Title").fill("The pods are failing")
             page.get_by_role("button", name="Analyze issue").click()
-            expect(page.get_by_text("Abstained.", exact=False)).to_be_visible()
+            expect(
+                page.get_by_text("No documentation matches found.", exact=False)
+            ).to_be_visible()
             expect(page.locator("#label")).to_have_text("bug")
             expect(page.locator("#evidence")).to_be_hidden()
             page.get_by_role("textbox", name="Title").fill(
@@ -31,7 +33,7 @@ def main() -> None:
             )
             page.get_by_role("button", name="Analyze issue").click()
             expect(
-                page.get_by_role("heading", name="Related documentation")
+                page.get_by_role("heading", name="Possible documentation matches")
             ).to_be_visible()
             expect(page.locator("#related a").first).to_be_visible()
             page.get_by_role("button", name="Switch to dark mode").click()

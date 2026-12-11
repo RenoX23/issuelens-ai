@@ -31,8 +31,9 @@ How it works
 ------------
 
 The FastAPI service validates the title and description, applies the keyword
-classifier, and searches four passages from two pinned React docs. A narrow
-question policy decides when the matching source supports an excerpt. The
+classifier, and searches 7,392 prose passages from pinned React docs. A narrow
+question policy decides when the matching source supports an excerpt. Additional
+ranked passages are search matches for human review. The
 workspace displays the excerpt with its source and license. Unknown question
 forms and specific diagnoses generally lead to abstention. The keyword label
 can miss variants such as “crashes”. Model confidence is uncalibrated.

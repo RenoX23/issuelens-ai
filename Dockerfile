@@ -7,6 +7,7 @@ COPY app.py .
 COPY scripts/ scripts/
 COPY web/ web/
 COPY data/demo-passages.json data/demo-passages.json
+COPY data/react-corpus.json data/react-corpus.json
 COPY results/classification/ results/classification/
 USER 10001:10001
 EXPOSE 8000

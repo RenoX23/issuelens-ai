@@ -46,7 +46,11 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/api/triage", { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(8000), body: JSON.stringify({ title: field("title").value, description: field("description").value }) });
     const result = await response.json();
     if (!response.ok) throw new Error(result.detail || "Triage failed.");
-    field("status").textContent = result.evidence ? "Documentation evidence found." : "Abstained. The selected React documentation does not support a brief for this issue.";
+    field("status").textContent = result.evidence
+      ? "Documentation evidence found."
+      : result.related_documents.length
+        ? "Possible documentation matches found. Review their relevance before making a decision."
+        : "No documentation matches found. Maintainer review is needed.";
     field("label").textContent = result.label;
     field("evidence").hidden = !result.evidence;
     if (result.evidence) {
