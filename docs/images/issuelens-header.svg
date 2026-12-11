@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" role="img" aria-labelledby="title description">
+  <title id="title">IssueLens</title>
+  <desc id="description">CPU-first developer issue triage. Classify developer issues, find relevant React documentation, and compare the methods behind the results. Python 3.11+, FastAPI, and BM25.</desc>
+  <defs>
+    <linearGradient id="lens" x2="1" y2="1">
+      <stop stop-color="#284bc5"/>
+      <stop offset="1" stop-color="#7e9dff"/>
+    </linearGradient>
+    <style>
+      text { font-family: system-ui, sans-serif; text-anchor: middle; }
+      .wordmark { fill: #2450c6; font-size: 68px; font-weight: 800; letter-spacing: -4px; }
+      .tagline { fill: #202b40; font-size: 28px; font-weight: 650; }
+      .summary { fill: #45536a; font-size: 24px; }
+      .label { fill: #fff; font-family: ui-monospace, monospace; font-size: 18px; }
+      @media (prefers-color-scheme: dark) {
+        .wordmark { fill: #9db4ff; }
+        .tagline { fill: #f0f4ff; }
+        .summary { fill: #c2cee6; }
+      }
+    </style>
+  </defs>
+  <g transform="translate(420 90)">
+    <g fill="none" stroke="#6788e3" stroke-width="1.5" opacity=".65">
+      <path d="M-103-29h35m-46 27h46m-31 27h31M62-29h35M62-2h46M62 25h35"/>
+      <circle cx="-103" cy="-29" r="3"/><circle cx="-114" cy="-2" r="3"/><circle cx="-99" cy="25" r="3"/>
+      <circle cx="97" cy="-29" r="3"/><circle cx="108" cy="-2" r="3"/><circle cx="97" cy="25" r="3"/>
+    </g>
+    <rect x="-59" y="-59" width="118" height="118" rx="24" fill="url(#lens)"/>
+    <g transform="translate(-4 -4)" fill="none" stroke="#f1f5ff" stroke-width="5" stroke-linecap="round">
+      <circle r="30"/>
+      <ellipse rx="13" ry="30" transform="rotate(40)"/>
+      <path d="m22 22 18 18"/>
+    </g>
+  </g>
+  <text class="wordmark" x="420" y="219">IssueLens</text>
+  <text class="tagline" x="420" y="265">CPU-first developer issue triage</text>
+  <text class="summary" x="420" y="305">Classify issues and trace matches to React documentation.</text>
+  <text class="summary" x="420" y="338">Compare the classifiers and search methods behind the results.</text>
+  <g>
+    <rect x="216" y="367" width="154" height="34" rx="5" fill="#274384"/>
+    <text class="label" x="293" y="390">Python 3.11+</text>
+    <rect x="380" y="367" width="122" height="34" rx="5" fill="#284bc5"/>
+    <text class="label" x="441" y="390">FastAPI</text>
+    <rect x="512" y="367" width="112" height="34" rx="5" fill="#274384"/>
+    <text class="label" x="568" y="390">BM25</text>
+  </g>
+</svg>

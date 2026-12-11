@@ -1,26 +1,16 @@
-IssueLens
-=========
+.. image:: docs/images/issuelens-header.svg
+   :align: center
+   :alt: IssueLens. CPU-first developer issue triage. Classify issues, trace matches to React documentation, and compare the methods behind the results. Python 3.11+, FastAPI, and BM25.
 
-.. admonition:: CPU-first developer issue triage
+----
 
-   Paste an issue, review its suggested type, and trace relevant documentation
-   to the original source lines. React is the case study. The experiment
-   notebook shows how the classifiers and retrieval methods compared.
-
-|demo| |ci| |python|
-
-.. |demo| image:: https://img.shields.io/badge/Live_demo-IssueLens-284bc5
-   :target: https://issuelens-ai.vercel.app/
-   :alt: Open the live demo
-.. |ci| image:: https://github.com/RenoX23/issuelens-ai/actions/workflows/ci.yml/badge.svg?branch=main
-   :target: https://github.com/RenoX23/issuelens-ai/actions/workflows/ci.yml
-   :alt: GitHub Actions verification
-.. |python| image:: https://img.shields.io/badge/Python-3.11%2B-3776AB
-   :target: https://www.python.org/
-   :alt: Python 3.11 or later
+Overview
+--------
 
 `Open the live demo <https://issuelens-ai.vercel.app/>`_ ·
-`API reference <https://issuelens-ai.vercel.app/docs>`_
+`API reference <https://issuelens-ai.vercel.app/docs>`_ ·
+`Build and test status <https://github.com/RenoX23/issuelens-ai/actions/workflows/ci.yml>`_
+
 
 A maintainer receives a report that an effect runs twice in Strict Mode. Before
 deciding how to route it, they need to see what React documents about that
