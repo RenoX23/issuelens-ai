@@ -1,9 +1,103 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>IssueLens · React issue triage</title><link rel="stylesheet" href="/assets/workspace.css"><script src="/assets/workspace.js" defer></script></head>
-<body><aside class="sidebar"><a class="brand" href="#triage"><span class="brandmark">◇</span> IssueLens</a><p class="side-label">WORKSPACE</p><nav aria-label="Main navigation"><a href="#triage" data-page="triage">◈ <span>Issue triage</span></a><a href="#classification" data-page="classification">▥ <span>Classification evaluation</span></a><a href="#retrieval" data-page="retrieval">▤ <span>Retrieval evaluation</span></a><a href="#cases" data-page="cases">▧ <span>Cases & limitations</span></a></nav><div class="side-foot"><span class="dot"></span> Research prototype</div></aside>
-<div class="shell"><header><div><span class="top-label">ISSUELENS</span><span class="top-separator">/</span><span id="breadcrumb">Issue triage</span></div><div class="header-actions"><button id="theme" type="button" aria-label="Switch color theme">☾ <span>Dark mode</span></button><a href="/docs">API reference ↗</a></div></header><main>
-<section id="page-triage" class="page"><div class="page-head"><div><p class="eyebrow">REACT DOCUMENTATION <span>•</span> TRIAGE WORKSPACE</p><h1>Review an issue</h1><p>Review an incoming React issue, consider its type, and inspect relevant documentation.</p></div><span class="badge">Human review required</span></div><div class="triage-grid"><form id="issue" class="card input-card"><div class="card-head"><div><p class="section-kicker">01 / INPUT</p><h2>Issue details</h2></div><button type="button" id="example" class="text-button">Load example ↗</button></div><label for="title">Issue title</label><input id="title" name="title" required maxlength="240" placeholder="Briefly describe the issue"><label for="description">Description <span>Optional</span></label><textarea id="description" name="description" maxlength="3500" rows="9" placeholder="Add context, steps to reproduce, or a question."></textarea><div class="form-footer"><span>Title and description stay in this session.</span><button type="submit" id="submit" class="primary">Analyze issue <span>→</span></button></div><p class="error" id="error" role="alert"></p></form><div class="result-column"><section class="card result" aria-live="polite" aria-labelledby="result-title"><p class="section-kicker">02 / ASSESSMENT</p><h2 id="result-title">Triage result</h2><p id="status" class="empty">Submit an issue to see a suggested label and available evidence.</p><div id="report" hidden><div class="result-label"><span>Suggested type</span><strong id="label"></strong><span class="method">Keyword rules</span></div><p class="muted">The suggested type is a starting point for maintainer review.</p><div id="evidence" hidden><div class="divider"></div><p class="section-kicker">DOCUMENTATION EVIDENCE</p><h3>React Docs <span class="source-type">Pinned source</span></h3><blockquote id="excerpt"></blockquote><a id="source" class="source-link">View source ↗</a><p class="credit">React documentation contributors · <a id="license">CC BY 4.0</a></p></div><div id="related-section" hidden><div class="divider"></div><h3>Possible documentation matches</h3><p class="muted">These passages match words in your issue. Review them for relevance.</p><ul id="related"></ul><p class="credit">React documentation contributors - <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div></div></section><section class="card note-card"><span class="note-icon">i</span><div><strong>Evidence and labels serve different purposes</strong><p>Documentation supports the excerpt. The suggested type comes from keyword rules.</p></div></section></div></div><div class="snapshot"><div><p class="section-kicker">RECORDED EXPERIMENTS</p><h2>How did the classifiers compare?</h2><p>Explore the offline evaluation behind IssueLens.</p></div><a class="outline" href="#classification">Explore evaluation →</a></div></section>
-<section id="page-classification" class="page" hidden><div class="page-head"><div><p class="eyebrow">OFFLINE STUDY</p><h1>Classification evaluation</h1><p>Compare recorded model results on the NLBSE issue benchmark.</p></div><span class="badge">Previously exposed test set</span></div><div class="card evaluation"><div class="card-head"><div><p class="section-kicker">BENCHMARK RESULTS</p><h2>Model comparison</h2><p class="muted">Macro-F1 across bug, feature, and question</p></div><label class="inline-label" for="split">Split <select id="split"><option value="test">Test · 1,500 issues</option><option value="validation">Validation · 299 issues</option></select></label></div><div id="model-results" class="model-results" aria-live="polite"><p class="muted">Loading recorded results…</p></div><p class="disclaimer">The test set was used in earlier exploration and contains a duplicate. These figures do not establish production performance.</p></div><div class="info-grid"><article class="card"><p class="section-kicker">CURRENT WORKSPACE</p><h3>Keyword rules</h3><p>The live triage screen uses the fixed rules baseline. TF-IDF and LoRA results are recorded offline.</p></article><article class="card"><p class="section-kicker">ABOUT THE DATA</p><h3>Five repositories</h3><p>Model results combine issues from React, TensorFlow, VS Code, Bitcoin and OpenCV.</p></article></div></section>
-<section id="page-retrieval" class="page" hidden><div class="page-head"><div><p class="eyebrow">OFFLINE PILOT</p><h1>Retrieval evaluation</h1><p>Understand the evidence behind the documentation search.</p></div><span class="badge">Exploratory · self-reviewed</span></div><div class="metric-grid"><article class="card metric"><span>Relevant passage found</span><strong>3 / 3</strong><small>Real issue follow-up · top 3</small></article><article class="card metric"><span>Correct abstentions</span><strong>2 / 2</strong><small>Unsupported follow-up cases</small></article><article class="card metric"><span>Initial false refusals</span><strong>1 / 1</strong><small>Answerable follow-up cases</small></article></div><article class="card study-card"><p class="section-kicker">WHAT WAS TESTED</p><h2>Keyword and LlamaIndex</h2><p>Both approaches searched the same four pinned React documentation passages. Their first follow-up run retrieved relevant passages for all three reviewed issue questions, but both refused the one answerable question.</p><p>The question policy was then adjusted and the case replayed successfully. That replay is a regression check, not an independent measurement.</p><a href="https://github.com/RenoX23/issuelens-ai/blob/main/docs/phase-3-followup.txt">Read the evaluation ↗</a></article></section>
-<section id="page-cases" class="page" hidden><div class="page-head"><div><p class="eyebrow">SCOPE & EVIDENCE</p><h1>Cases & limitations</h1><p>See what the current prototype can and cannot establish.</p></div></div><div class="info-grid"><article class="card"><p class="section-kicker">CASE 01</p><h3>Fragment shorthand</h3><p>A real React issue asks about adding a key to shorthand fragments. The first evaluation retrieved the right passage but abstained.</p><a href="https://github.com/react/react/issues/13848">View issue ↗</a></article><article class="card"><p class="section-kicker">CASE 02</p><h3>DevTools error</h3><p>A duplicate node identifier report lacks enough evidence in the selected passages to support a diagnosis.</p><a href="https://github.com/react/react/issues/27285">View issue ↗</a></article><article class="card"><p class="section-kicker">RETRIEVAL LIMIT</p><h3>React documentation</h3><p>The workspace searches a pinned React documentation snapshot. Retrieved passages require review and do not establish a diagnosis.</p></article><article class="card"><p class="section-kicker">CLASSIFICATION LIMIT</p><h3>Keyword suggestions</h3><p>The rules have no calibrated confidence and can miss variants such as “crashes”. Verify every suggestion.</p></article></div></section>
-</main><footer>IssueLens <span>·</span> Evidence for human review <a href="https://github.com/RenoX23/issuelens-ai">GitHub ↗</a></footer></div></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Classify a developer issue, trace the documentation evidence and compare the CPU models behind IssueLens.">
+  <title>IssueLens · Developer issue triage</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/workspace.css">
+  <script src="/assets/workspace.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-mark" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><ellipse cx="11" cy="11" rx="3.5" ry="7.5" transform="rotate(40 11 11)"/><path d="m16.5 16.5 4.5 4.5"/></symbol>
+<symbol id="i-triage" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+<symbol id="i-classification" viewBox="0 0 24 24"><path d="M3 21h18M6 17v-5m6 5V4m6 13V8"/></symbol>
+<symbol id="i-retrieval" viewBox="0 0 24 24"><circle cx="9" cy="10" r="6"/><path d="m14 15 6 6M7 10h4"/></symbol>
+<symbol id="i-cases" viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v13H4z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+<symbol id="i-repo" viewBox="0 0 24 24"><path d="M4 4h15v16H6a2 2 0 0 1 0-4h13M8 4v8l2-2 2 2V4"/></symbol>
+</defs></svg>
+<a id="skip-link" class="skip" href="#content">Skip to content</a>
+<header class="mast"><div class="frame mast-inner">
+  <a class="brand" href="#triage" aria-label="IssueLens home"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg>IssueLens</a>
+  <span class="mast-caption">Developer issue triage</span>
+  <div class="tools"><a href="https://github.com/RenoX23/issuelens-ai" aria-label="Repository"><svg class="icon" aria-hidden="true"><use href="#i-repo"/></svg><span>Repository</span></a>
+  <button type="button" id="theme" aria-label="Switch color theme"><svg class="icon" aria-hidden="true"><use href="#i-theme"/></svg><span>Theme</span></button>
+  <button class="menu-toggle" type="button" id="menu" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button></div>
+</div>
+<nav id="navigation" aria-label="Main navigation"><div class="frame nav-inner"><a href="#triage" data-page="triage"><svg class="icon" aria-hidden="true"><use href="#i-triage"/></svg>Issue triage</a>
+<a href="#classification" data-page="classification"><svg class="icon" aria-hidden="true"><use href="#i-classification"/></svg>Classification evaluation</a>
+<a href="#retrieval" data-page="retrieval"><svg class="icon" aria-hidden="true"><use href="#i-retrieval"/></svg>Retrieval evaluation</a>
+<a href="#cases" data-page="cases"><svg class="icon" aria-hidden="true"><use href="#i-cases"/></svg>Cases & limits</a></div></nav></header>
+<main class="frame" id="content" tabindex="-1">
+<section id="page-triage" class="page">
+  <div class="hero">
+    <div><p class="kicker"><span class="signal"></span> Applied ML / Live workspace</p>
+    <h1>From issue report<br>to <em>evidence.</em></h1>
+    <p class="intro">Classify an incoming React issue and trace its documentation. Compare the models and search methods behind the review.</p>
+    <a class="mobile-study" href="#classification">Explore model results <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <figure class="plate"><img src="/assets/optics.svg" width="460" height="208" alt="An issue report passes through a lens and branches into its suggested type, ranked matches and source."><figcaption><span>Fig. 01 / Triage pipeline</span><span>CPU inference</span></figcaption></figure>
+  </div>
+  <div class="desk">
+    <form id="issue" class="composer">
+      <div class="section-head"><div><p class="kicker">Live analysis</p><h2>Issue intake</h2></div><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></div>
+      <div class="form-body"><label for="title">Issue title</label>
+      <input id="title" name="title" required maxlength="240" placeholder="Why does useEffect run twice?">
+      <label for="description">Description <small>Optional</small></label>
+      <textarea id="description" name="description" maxlength="3500" rows="3" placeholder="What happened, and what did you expect?"></textarea>
+      <div class="examples"><label for="sample">Try a case</label><select id="sample"><option value="fragment">Fragment wrapper</option><option value="effect">Effect runs twice</option><option value="pods">Failing pods</option></select><button id="example" type="button" class="plain" aria-label="Load example">Load <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      <div class="form-footer"><span class="mono">React docs corpus</span><button type="submit" id="submit" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Analyze issue</button></div>
+      <p class="error" id="error" role="alert"></p></div>
+    </form>
+    <div class="inspection">
+      <section id="notebook"><p class="kicker">Offline evaluation</p><h2>Experiment notebook</h2>
+        <a class="entry" href="#classification"><div class="entry-top"><span>Classification</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></div><strong class="figure">0.724 <small>macro-F1</small></strong><p>TF-IDF + logistic regression on 1,500 previously exposed test issues.</p></a>
+        <a class="entry" href="#retrieval"><div class="entry-top"><span>Documentation retrieval</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></div><strong class="figure">4<span>/5</span> <small>Hit@3</small></strong><p>BM25 and word overlap each found the expected page in four self-reviewed issue cases.</p></a>
+      </section>
+      <section id="assessment" hidden aria-labelledby="result-title"><p class="kicker">Live analysis / Output</p><h2 id="result-title" tabindex="-1">Triage result</h2>
+        <p id="status" role="status"></p>
+        <div id="report" hidden><div class="result-line"><div><small>Suggested type</small><strong id="label"></strong></div><span class="mono">Keyword rules</span></div>
+        <div id="evidence" hidden><h3>Supported excerpt</h3><blockquote id="excerpt"></blockquote><a id="source">View source ↗</a><p class="credit">React documentation contributors · <a id="license">CC BY 4.0</a></p></div>
+        <div id="related-section" hidden><h3>Possible documentation matches</h3><p>Open a passage to review its relevance.</p><ol id="related"></ol>
+        <p class="credit">React documentation contributors · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div></div>
+      </section>
+    </div>
+  </div>
+</section>
+<section id="page-classification" class="page study" hidden>
+  <div class="study-head"><p class="kicker">Experiment notebook / NLBSE</p><h1>Classification evaluation</h1><p class="intro">How well do three CPU classifiers distinguish bugs, features and questions across five repositories?</p></div>
+  <div class="spread"><section class="panel"><div class="section-head"><h2>Model comparison</h2><svg class="icon" aria-hidden="true"><use href="#i-classification"/></svg></div>
+    <div class="controls"><div><label for="split">Split</label><select id="split"><option value="test">Test · 1,500 issues</option><option value="validation">Validation · 299 issues</option></select></div>
+    <div><label for="measure">Measure</label><select id="measure"><option value="macro avg">Macro-F1</option><option value="bug">Bug F1</option><option value="feature">Feature F1</option><option value="question">Question F1</option></select></div></div>
+    <div id="model-results" class="model-results" aria-live="polite"></div><p class="credit">F1 ranges from 0 to 1. Macro-F1 gives each issue type equal weight.</p>
+  </section><aside class="margin-notes"><p class="kicker">Reading the results</p><h2>Which model runs live?</h2><p>The workspace uses keyword rules. TF-IDF and BERT-tiny with LoRA are offline experiments. Publication rights for the trained artifacts remain unresolved.</p><h3>Test split limitation</h3><p>Earlier exploration used this test split, which also contains a duplicate. Treat the scores as a recorded comparison.</p><a href="https://github.com/RenoX23/issuelens-ai/blob/main/docs/phase-2-classification.txt">Classification report <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></aside></div>
+</section>
+<section id="page-retrieval" class="page study" hidden>
+  <div class="study-head"><p class="kicker">Experiment notebook / Search</p><h1>Retrieval evaluation</h1><p class="intro">Does the expected React documentation page appear among the first three matches?</p></div>
+  <div class="spread"><section class="panel"><div class="section-head"><h2>Page-level Hit@3</h2><svg class="icon" aria-hidden="true"><use href="#i-retrieval"/></svg></div>
+  <table><caption>Queries with an expected page in the top three</caption><thead><tr><th>Case set</th><th>Word overlap</th><th>BM25</th></tr></thead>
+  <tbody><tr><th>Issue paraphrases</th><td>4 / 5</td><td>4 / 5</td></tr><tr><th>Synthetic development</th><td>3 / 10</td><td>9 / 10</td></tr></tbody></table>
+  <details><summary>Inspect a BM25 miss</summary><p>For issue #8561, a textarea paste followed by setState, the expected page was Component. BM25 returned the textarea reference first and missed Component in the top three. Word overlap found it.</p><a href="https://github.com/RenoX23/issuelens-ai/blob/main/results/retrieval/real-issues.json">View ranked pages <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></details>
+  </section><aside class="margin-notes"><p class="kicker">Reading the results</p><h2>Passage search</h2><p>The live search ranks 7,392 passages from pinned React documentation. A page hit measures relevance. A maintainer still needs to check whether the passage answers the issue.</p>
+  <h3>LlamaIndex pilot</h3><p>On an earlier four-passage corpus, both keyword search and LlamaIndex found relevant passages for three reviewed issues. Both initially refused the one answerable question.</p><a href="https://github.com/RenoX23/issuelens-ai/blob/main/docs/phase-3-followup.txt">Pilot report <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></aside></div>
+</section>
+<section id="page-cases" class="page study" hidden>
+  <div class="study-head"><p class="kicker">Review desk / Casebook</p><h1>Cases &amp; limitations</h1><p class="intro">Run the same workflow on a supported question, an ambiguous report and an issue outside the corpus.</p></div>
+  <div class="spread"><div class="casebook"><article class="case"><div><p class="kicker">Supported excerpt</p><h2>Fragment wrapper</h2><p>Does grouping children in a Fragment add a DOM node? The pinned reference directly answers this question.</p></div><button class="plain" type="button" data-case="fragment">Try case <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></article>
+<article class="case"><div><p class="kicker">Ranked matches</p><h2>Effects in Strict Mode</h2><p>A developer reports an effect running twice. Review the matching documentation before attributing a cause.</p></div><button class="plain" type="button" data-case="effect">Try case <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></article>
+<article class="case"><div><p class="kicker">Outside the corpus</p><h2>Failing Kubernetes pods</h2><p>An infrastructure report can receive a bug label while the React documentation search returns no matches.</p></div><button class="plain" type="button" data-case="pods">Try case <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></article></div>
+  <aside class="margin-notes"><p class="kicker">Review boundaries</p><h2>Where judgment enters</h2><p>Keyword labels have no calibrated confidence. Unfamiliar wording can change the suggested type.</p><p>Only a narrow set of question forms qualifies for a supported excerpt. Other inputs may return ranked passages or an empty search.</p><p>The retrieval cases are small and self-reviewed. They cannot estimate coverage across all React issues.</p></aside></div>
+</section>
+</main>
+<footer class="frame"><span>IssueLens / CPU-first issue triage</span><a href="/docs">FastAPI reference <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></footer>
+</body>
+</html>
