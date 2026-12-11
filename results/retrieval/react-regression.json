@@ -1,0 +1,57 @@
+{
+  "cases": 10,
+  "baseline_hit_at_3": 3,
+  "bm25_hit_at_3": 9,
+  "outcomes": [
+    {
+      "expected_path": "src/content/reference/react/useEffect.md",
+      "baseline_hit": false,
+      "bm25_hit": true
+    },
+    {
+      "expected_path": "src/content/reference/react/Fragment.md",
+      "baseline_hit": true,
+      "bm25_hit": true
+    },
+    {
+      "expected_path": "src/content/reference/react/Component.md",
+      "baseline_hit": true,
+      "bm25_hit": true
+    },
+    {
+      "expected_path": "src/content/reference/react-dom/components/form.md",
+      "baseline_hit": false,
+      "bm25_hit": true
+    },
+    {
+      "expected_path": "src/content/reference/react-dom/components/input.md",
+      "baseline_hit": false,
+      "bm25_hit": true
+    },
+    {
+      "expected_path": "src/content/learn/state-a-components-memory.md",
+      "baseline_hit": false,
+      "bm25_hit": true
+    },
+    {
+      "expected_path": "src/content/learn/rendering-lists.md",
+      "baseline_hit": false,
+      "bm25_hit": false
+    },
+    {
+      "expected_path": "src/content/reference/react/useMemo.md",
+      "baseline_hit": true,
+      "bm25_hit": true
+    },
+    {
+      "expected_path": "src/content/reference/react-dom/client/hydrateRoot.md",
+      "baseline_hit": false,
+      "bm25_hit": true
+    },
+    {
+      "expected_path": "src/content/reference/react/useState.md",
+      "baseline_hit": false,
+      "bm25_hit": true
+    }
+  ]
+}

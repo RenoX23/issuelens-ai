@@ -1,0 +1,33 @@
+React documentation search rebuild
+
+The 7,392 passages were derived from the React documentation archive at
+revision 3d9862bce9612a3aefb110d6e1f623e907e8bce2. The archive SHA-256 is
+dbfc174817103e03a923dfd9a2fe126faeda8b4d33d052a94081791931e0.
+The builder reads prose lines under src/content/learn and src/content/reference
+and excludes fenced blocks, headings, and short lines. Every result links to
+the original source line. Documentation is attributed to React contributors
+under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+
+The local BM25-style ranker weights filename matches and returns at most one
+passage per page. It uses no hosted model, tokens or paid API. Its explicit
+Kubernetes keyword check is a narrow guard, not a general domain detector.
+Results are candidate matches and require human review. The existing exact-form
+brief policy and keyword classifier have not been replaced by this change.
+
+On the 10 synthetic development questions in data/retrieval-regression.json,
+the word-overlap baseline found the designated page in its first three results
+for 3/10 questions; the new ranker found it for 9/10. The list-keys question
+was missed. This set was created and inspected during development and is not
+an independent test. Only one designated page is assessed per question, so
+other relevant pages may be missed by the metric. The result is not evidence
+of general real-world reliability.
+
+Rebuild with:
+  python -m scripts.build_corpus
+  python -m scripts.evaluate_react_search
+
+The archive must first be downloaded into data/raw/react-docs.tar.gz from
+https://codeload.github.com/reactjs/react.dev/tar.gz/3d9862bce9612a3aefb110d6e1f623e907e8bce2.
+The builder verifies its SHA-256 before reading. Clean container and public
+hosting remain to be verified for this revision. A held-out, human-reviewed
+set of real React issues, plus evaluated out-of-domain cases, is still needed.

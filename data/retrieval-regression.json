@@ -1,0 +1,12 @@
+[
+  {"query":"React useEffect runs twice in strict mode","expected_path":"reference/react/useEffect.md"},
+  {"query":"How do I pass a key to React Fragment shorthand syntax?","expected_path":"reference/react/Fragment.md"},
+  {"query":"React state not updating after calling setState","expected_path":"reference/react/Component.md"},
+  {"query":"How do I prevent my React form button from submitting?","expected_path":"reference/react-dom/components/form.md"},
+  {"query":"React input changes from uncontrolled to controlled","expected_path":"reference/react-dom/components/input.md"},
+  {"query":"My React component re-renders when state changes","expected_path":"learn/state-a-components-memory.md"},
+  {"query":"Why are React list keys required?","expected_path":"learn/rendering-lists.md"},
+  {"query":"React useMemo recalculates on every render","expected_path":"reference/react/useMemo.md"},
+  {"query":"React server rendered page has hydration mismatch","expected_path":"reference/react-dom/client/hydrateRoot.md"},
+  {"query":"useState stale value when updating multiple times","expected_path":"reference/react/useState.md"}
+]
