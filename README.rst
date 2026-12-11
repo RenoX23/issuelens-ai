@@ -1,9 +1,14 @@
 IssueLens
 =========
 
-IssueLens is a CPU-first issue triage prototype for React maintainers. Submit
-an issue to get a suggested type and either a cited React documentation
-excerpt or an abstention. A maintainer reviews every result.
+IssueLens supports the first review of incoming React GitHub issues. A React
+maintainer can enter an issue title and description, consider a suggested type,
+and inspect potentially relevant React documentation before deciding what to do.
+It is a CPU-first prototype and requires human review.
+
+For example, a maintainer reviewing a report that an effect runs twice in Strict
+Mode can search the issue and inspect the linked React documentation. The
+documentation offers context; it does not establish the cause of the report.
 
 The public demo is at https://issuelens-ai.vercel.app/. It uses the same
 keyword classifier and pinned React documentation search as the local app.
