@@ -26,7 +26,8 @@ Follow-up: five paraphrased React issues were selected from public issue pages
 after the synthetic development pass. Each was assigned one relevant reference
 page before running the comparison in scripts/evaluate_real_issues.py.
 The BM25-style ranker and word-overlap baseline each retrieved the designated
-page in the top three for 4/5 cases. Both missed the setState issue; see
+page in the top three for 4/5 cases. BM25 missed the setState issue and
+word overlap missed the script hydration issue (#27848); see
 results/retrieval/real-issues.json for each source and returned page. This is a
 small self-reviewed sample and page-level relevance is not claim support.
 The queries include user-facing paraphrases, not redistributed issue bodies.
