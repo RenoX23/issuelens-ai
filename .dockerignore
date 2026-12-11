@@ -5,6 +5,8 @@
 !scripts/*.py
 !web/
 !web/*
+!web/fonts/*.woff2
+!web/fonts/*-license.txt
 !data/
 !data/demo-passages.json
 !data/react-corpus.json

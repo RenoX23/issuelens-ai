@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 208" fill="none">
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#bfceff" opacity=".42"/></pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0v5" stroke="#a9bffc" opacity=".7"/></pattern>
+    <g id="sheet"><path d="m0 0 83-23 40 22-83 25z" fill="#283e89" stroke="#bbcaff"/><path d="m18 0 41-12m-32 17 60-18m-49 23 38-11" stroke="#dce5ff" stroke-width="1.5"/></g>
+    <g id="crop" stroke="#c5d3ff"><path d="M0 8V0h8"/></g>
+  </defs>
+  <path fill="#233d92" d="M0 0h460v208H0z"/><path fill="url(#grid)" d="M0 0h460v208H0z"/>
+  <use href="#crop" x="14" y="14"/><use href="#crop" transform="translate(446 194) rotate(180)"/>
+  <g stroke="#bccbff" stroke-dasharray="3 4" opacity=".8"><path d="M32 160 382 55M120 172 402 89M90 45l277 113"/></g>
+  <use href="#sheet" x="39" y="126"/><use href="#sheet" x="39" y="118"/><use href="#sheet" x="39" y="110"/>
+  <g transform="rotate(24 232 104)">
+    <ellipse cx="240" cy="104" rx="33" ry="77" fill="url(#hatch)" stroke="#e6edff" stroke-width="2"/>
+    <ellipse cx="231" cy="104" rx="33" ry="77" fill="#3854a5" stroke="#f1f5ff" stroke-width="3"/>
+    <ellipse cx="231" cy="104" rx="26" ry="67" fill="#233d92" stroke="#b6c8ff"/>
+  </g>
+  <g stroke-linejoin="round">
+    <path d="m141 109 92-20 83-48 28 0M147 117l83-12 88-15h26M145 125l80-6 86 20h33" stroke="#f6f8ff" stroke-width="2"/>
+    <g fill="#e4edff" stroke="#fff"><circle cx="233" cy="89" r="3"/><circle cx="230" cy="105" r="3"/><circle cx="225" cy="119" r="3"/></g>
+    <g stroke="#c1d1ff" fill="#293f86"><rect x="345" y="30" width="78" height="22" rx="3"/><rect x="345" y="79" width="78" height="22" rx="3"/><rect x="345" y="128" width="78" height="22" rx="3"/></g>
+  </g>
+  <g fill="#eef3ff" font-family="monospace" font-size="11" text-anchor="middle"><text x="384" y="45">TYPE</text><text x="384" y="94">MATCHES</text><text x="384" y="143">SOURCE</text></g>
+</svg>
