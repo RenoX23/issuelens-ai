@@ -20,7 +20,13 @@ abstention with a bug label for an unsupported report. The Windows headless
 executable failed to load a DLL and the local Docker daemon was unavailable.
 https://github.com/RenoX23/issuelens-ai/actions/runs/48599112544
 
-Verdict: local API, container and Chrome flow verified. Phase 4 remains BLOCKED
-on public hosting. An authenticated FastAPI or container host is needed to
-publish the release and check anonymous access. The public GitHub repository
-contains the source and evaluation reports.
+The app was deployed to https://issuelens-ai.vercel.app/ on 2026-12-11.
+Anonymous checks returned HTTP 200 for the homepage, health endpoint, and
+JavaScript asset. A POST about a React useEffect question returned three
+documentation matches. The Kubernetes pod example returned no matches.
+GitHub Actions run 48737782277 passed for the deployed code revision eb9aca7.
+
+Verdict: deployment and anonymous HTTP flow verified. A browser session against
+the public URL and real-world retrieval quality have not been independently
+verified. The app still uses keyword classification and an exact-form answer
+policy. See docs/react-search-rebuild.txt for search evaluation limits.

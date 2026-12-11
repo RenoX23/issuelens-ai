@@ -5,6 +5,9 @@ IssueLens is a CPU-first issue triage prototype for React maintainers. Submit
 an issue to get a suggested type and either a cited React documentation
 excerpt or an abstention. A maintainer reviews every result.
 
+The public demo is at https://issuelens-ai.vercel.app/. It uses the same
+keyword classifier and pinned React documentation search as the local app.
+
 Run locally
 -----------
 
