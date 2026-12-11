@@ -1,0 +1,10 @@
+.git
+.venv
+.venv-release
+.vercel
+.env*
+*.md
+data/raw
+__pycache__
+.ruff_cache
+.pytest_cache

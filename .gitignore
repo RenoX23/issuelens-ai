@@ -18,6 +18,7 @@ secrets*
 data/raw/
 .venv/
 .venv-release/
+.vercel/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
