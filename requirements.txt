@@ -1,1 +1,4 @@
--r requirements-app.txt
+fastapi==0.166.0
+uvicorn==0.56.0
+pydantic==2.14.4
+starlette==1.10.0
